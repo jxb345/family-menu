@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Menu</title>
+  <style>
+ :root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --text: #1f1d1a;
+  --muted: #6e685f;
+  --border: #e8e2d9;
+  --accent: #b85c38;
+  --accent-soft: #f5ebe6;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(31, 29, 26, 0.05);
+  --header-bg: rgba(250, 248, 245, 0.94);
+  --media-bg: #ece7df;
+  --badge-bg: rgba(255, 255, 255, 0.94);
+  --btn-hover: #cfc6b9;
+  --active-member-text: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg: #141311;
+  --surface: #1e1c19;
+  --text: #f3efe8;
+  --muted: #a69e92;
+  --border: #322e29;
+  --accent: #e07a52;
+  --accent-soft: #3a231a;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --header-bg: rgba(20, 19, 17, 0.92);
+  --media-bg: #282521;
+  --badge-bg: rgba(30, 28, 25, 0.92);
+  --btn-hover: #554e45;
+  --active-member-text: #141311;
+}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 64px;
+    }
+
+    header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--header-bg);  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .view-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .member-select {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .member-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .member-btn.active {
+      background: var(--text);
+      color: var(--active-member-text);
+}
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--btn-hover); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+
+    .toolbar {
+      max-width: 1180px;
+      margin: 22px auto 14px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sort-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .view-subbar {
+      max-width: 1180px;
+      margin: 22px auto 14px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .view-subbar p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 24px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease;
+    }
+
+    .card:hover { transform: translateY(-2px); }
+
+    .card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--media-bg);
+    overflow: hidden;
+}
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-media-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+    }
+
+    .pick-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--badge-bg);
+  border: 1px solid var(--border);  
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+    .pick-badge.picked {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1.3;
+    }
+
+    .card-title:hover { color: var(--accent); }
+
+    .card-stats {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .picked-by-row {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .link-btn:hover { color: var(--text); }
+    .link-btn.accent { color: var(--accent); font-weight: 600; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 24px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 29, 26, 0.42);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      width: min(460px, 100%);
+      padding: 24px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+    }
+
+    .modal h2 {
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .url-row { display: flex; gap: 8px; }
+    .url-row input { flex: 1; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-height: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand">Family Menu</div>
+        <nav class="view-tabs" aria-label="Views">
+          <button class="tab-btn active" data-view="menu">Menu</button>
+          <button class="tab-btn" data-view="queue" id="queueTabBtn">Queue (0)</button>
+          <button class="tab-btn" data-view="week" id="weekTabBtn">This Week (0)</button>
+        </nav>
+      </div>
+      <div class="header-controls">
+        <div class="member-select" id="memberSelect" aria-label="Picking as"></div>
+        <button class="btn btn-primary" id="openModalBtn">+ Add Recipe</button>
+        <button class="btn" id="themeToggleBtn" type="button" aria-label="Toggle light or dark mode">
+          🌙 Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="menuToolbar">
+    <div class="filters" id="filterBar"></div>
+    <select class="sort-select" id="sortSelect" aria-label="Sort recipes">
+      <option value="recent">Least recently made</option>
+      <option value="popular">Most made</option>
+      <option value="title">Alphabetical (A–Z)</option>
+    </select>
+  </div>
+
+  <div class="view-subbar" id="viewSubbar" style="display: none;">
+    <p id="viewDescription"></p>
+    <button class="btn" id="clearWeekBtn" style="display: none;">Clear This Week</button>
+  </div>
+
+  <main>
+    <div class="grid" id="recipeGrid"></div>
+  </main>
+
+  <!-- Add Recipe Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2>Add a Recipe</h2>
+      <form id="addRecipeForm">
+        <div class="field">
+          <label for="recipeUrl">Recipe URL</label>
+          <div class="url-row">
+            <input type="url" id="recipeUrl" placeholder="https://cooking.nytimes.com/recipes/..." required />
+            <button type="button" class="btn" id="autoFillBtn">Auto-fill</button>
+          </div>
+          <div class="status-note" id="scrapeStatus"></div>
+        </div>
+        <div class="field">
+          <label for="recipeTitle">Title</label>
+          <input type="text" id="recipeTitle" placeholder="Crispy Sheet-Pan Gnocchi" required />
+        </div>
+        <div class="field">
+          <label for="recipeSource">Source</label>
+          <input type="text" id="recipeSource" placeholder="NYT Cooking" />
+        </div>
+        <div class="field">
+          <label for="recipeCategory">Food Type</label>
+          <select id="recipeCategory">
+            <option value="Pasta">Pasta</option>
+            <option value="Chicken">Chicken</option>
+            <option value="Pork">Pork</option>
+            <option value="Beef">Beef</option>
+            <option value="Seafood">Seafood</option>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Soup & Stew">Soup & Stew</option>
+            <option value="Quick">Quick</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="recipePrep">Prep / Total Time (optional)</label>
+          <input type="text" id="recipePrep" placeholder="30 min" />
+        </div>
+        <div class="field">
+          <label for="recipeImage">Photo URL (optional)</label>
+          <input type="url" id="recipeImage" placeholder="https://..." />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Recipe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const FAMILY_MEMBERS = ["Jesse", "Sarah", "Cormac", "Willa"];
+    const CATEGORIES = ["All", "Pasta", "Chicken", "Pork", "Beef", "Seafood", "Vegetarian", "Soup & Stew", "Quick"];
+
+    let recipes = [];
+    let activeView = "menu"; // "menu" | "queue" | "week"
+    let activeMember = localStorage.getItem("familyMenuMember") || FAMILY_MEMBERS[0];
+    let activeCategory = "All";
+    let activeSort = "recent";
+
+    const memberSelectEl = document.getElementById("memberSelect");
+    const filterBarEl = document.getElementById("filterBar");
+    const sortSelectEl = document.getElementById("sortSelect");
+    const recipeGridEl = document.getElementById("recipeGrid");
+    const menuToolbar = document.getElementById("menuToolbar");
+    const viewSubbar = document.getElementById("viewSubbar");
+    const viewDescription = document.getElementById("viewDescription");
+    const clearWeekBtn = document.getElementById("clearWeekBtn");
+    const queueTabBtn = document.getElementById("queueTabBtn");
+    const weekTabBtn = document.getElementById("weekTabBtn");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("familyMenuTheme", theme);
+  themeToggleBtn.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+}
+
+// Load saved preference, or fall back to the device's OS setting
+const savedTheme = localStorage.getItem("familyMenuTheme")
+  || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+applyTheme(savedTheme);
+
+themeToggleBtn.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  applyTheme(current === "dark" ? "light" : "dark");
+});
+    const openModalBtn = document.getElementById("openModalBtn");
+    const cancelModalBtn = document.getElementById("cancelModalBtn");
+    const addRecipeForm = document.getElementById("addRecipeForm");
+    const autoFillBtn = document.getElementById("autoFillBtn");
+    const scrapeStatusEl = document.getElementById("scrapeStatus");
+
+    function formatLastMade(dateStr) {
+      if (!dateStr) return "Never made";
+      const made = new Date(dateStr + "T00:00:00");
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.round((today - made) / (1000 * 60 * 60 * 24));
+      if (diffDays <= 0) return "Made today";
+      if (diffDays === 1) return "Yesterday";
+      if (diffDays < 30) return `${diffDays} days ago`;
+      const months = Math.round(diffDays / 30);
+      return months === 1 ? "1 month ago" : `${months} months ago`;
+    }
+
+    async function loadRecipes() {
+      try {
+        const res = await fetch("/api/recipes");
+        if (!res.ok) throw new Error("Failed to load recipes");
+        recipes = await res.json();
+        render();
+      } catch (err) {
+        console.error(err);
+        recipeGridEl.innerHTML = `<div class="empty-state">Could not connect to the server. Make sure <code>node server.js</code> is running.</div>`;
+      }
+    }
+
+    async function togglePick(recipeId) {
+      await fetch(`/api/recipes/${recipeId}/toggle-pick`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ picked_by: activeMember })
+      });
+      await loadRecipes();
+    }
+
+    async function moveToWeek(recipeId) {
+      await fetch(`/api/recipes/${recipeId}/plan`, { method: "POST" });
+      await loadRecipes();
+    }
+
+    async function moveBackToQueue(recipeId) {
+      await fetch(`/api/recipes/${recipeId}/unplan`, { method: "POST" });
+      await loadRecipes();
+    }
+
+    async function markMade(recipeId) {
+      await fetch(`/api/recipes/${recipeId}/made`, { method: "POST" });
+      await loadRecipes();
+    }
+
+    async function deleteRecipe(recipeId, title) {
+      if (!confirm(`Remove "${title}" from the family menu?`)) return;
+      await fetch(`/api/recipes/${recipeId}`, { method: "DELETE" });
+      await loadRecipes();
+    }
+
+    async function clearThisWeek() {
+      if (!confirm("Clear This Week's planned dinners? Items in the Queue will stay put.")) return;
+      await fetch("/api/picks", { method: "DELETE" });
+      await loadRecipes();
+    }
+
+    function renderMembers() {
+      memberSelectEl.innerHTML = FAMILY_MEMBERS.map(name => `
+        <button class="member-btn ${name === activeMember ? "active" : ""}" data-member="${name}">${name}</button>
+      `).join("");
+
+      memberSelectEl.querySelectorAll(".member-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeMember = btn.dataset.member;
+          localStorage.setItem("familyMenuMember", activeMember);
+          render();
+        });
+      });
+    }
+
+    function renderTabs() {
+      const queuedCount = recipes.filter(r => r.picked_by.length > 0 && !r.is_planned).length;
+      const weekCount = recipes.filter(r => r.is_planned).length;
+
+      queueTabBtn.textContent = `Queue (${queuedCount})`;
+      weekTabBtn.textContent = `This Week (${weekCount})`;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === activeView);
+      });
+
+      if (activeView === "menu") {
+        menuToolbar.style.display = "flex";
+        viewSubbar.style.display = "none";
+      } else if (activeView === "queue") {
+        menuToolbar.style.display = "none";
+        viewSubbar.style.display = "flex";
+        viewDescription.textContent = "Requested dinners waiting to be scheduled. Items you don't select stay here for next time.";
+        clearWeekBtn.style.display = "none";
+      } else {
+        menuToolbar.style.display = "none";
+        viewSubbar.style.display = "flex";
+        viewDescription.textContent = "Dinners committed for this week.";
+        clearWeekBtn.style.display = weekCount > 0 ? "inline-block" : "none";
+      }
+    }
+
+    function renderFilters() {
+      filterBarEl.innerHTML = CATEGORIES.map(cat => `
+        <button class="filter-pill ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
+      `).join("");
+
+      filterBarEl.querySelectorAll(".filter-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          activeCategory = pill.dataset.cat;
+          renderGrid();
+          renderFilters();
+        });
+      });
+    }
+
+    function getVisibleRecipes() {
+      if (activeView === "queue") {
+        return recipes.filter(r => r.picked_by.length > 0 && !r.is_planned);
+      }
+      if (activeView === "week") {
+        return recipes.filter(r => r.is_planned);
+      }
+
+      let list = activeCategory === "All"
+        ? [...recipes]
+        : recipes.filter(r => r.category === activeCategory);
+
+      if (activeSort === "recent") {
+        list.sort((a, b) => {
+          if (!a.last_made && !b.last_made) return a.title.localeCompare(b.title);
+          if (!a.last_made) return -1;
+          if (!b.last_made) return 1;
+          return a.last_made.localeCompare(b.last_made);
+        });
+      } else if (activeSort === "popular") {
+        list.sort((a, b) => (b.times_made - a.times_made) || a.title.localeCompare(b.title));
+      } else {
+        list.sort((a, b) => a.title.localeCompare(b.title));
+      }
+      return list;
+    }
+
+    function renderGrid() {
+      const list = getVisibleRecipes();
+      if (list.length === 0) {
+        const msg = activeView === "queue"
+          ? "The queue is empty. Tap <strong>+ Queue</strong> on any recipe in the Menu to request it."
+          : activeView === "week"
+            ? "Nothing planned for this week yet. Open the <strong>Queue</strong> tab to pick dinners."
+            : "No recipes here yet. Click <strong>+ Add Recipe</strong> to add one.";
+        recipeGridEl.innerHTML = `<div class="empty-state">${msg}</div>`;
+        return;
+      }
+
+      recipeGridEl.innerHTML = list.map(r => {
+        const pickedByMe = (r.picked_by || []).includes(activeMember);
+        const media = r.image_url
+          ? `<img src="${r.image_url}" alt="${r.title}" loading="lazy" />`
+          : `<div class="card-media-placeholder">${r.category}</div>`;
+
+        let statusLine = "";
+        if (r.is_planned) {
+          statusLine = `This Week · Requested by ${r.picked_by.join(", ")}`;
+        } else if (r.picked_by.length > 0) {
+          statusLine = `Queued by ${r.picked_by.join(", ")}`;
+        }
+
+        let topRightBadge = "";
+        let actionsHtml = "";
+
+        if (activeView === "menu") {
+          const badgeLabel = r.is_planned ? "This Week" : (pickedByMe ? "Queued ✓" : "+ Queue");
+          const badgeClass = (r.is_planned || pickedByMe) ? "pick-badge picked" : "pick-badge";
+          topRightBadge = `<button class="${badgeClass}" data-pick="${r.id}">${badgeLabel}</button>`;
+          actionsHtml = `
+            <button class="link-btn accent" data-made="${r.id}">Made today</button>
+            <button class="link-btn" data-delete="${r.id}" data-title="${r.title.replace(/"/g, "&quot;")}">Remove</button>
+          `;
+        } else if (activeView === "queue") {
+          topRightBadge = `<button class="pick-badge picked" data-plan="${r.id}">+ This Week</button>`;
+          actionsHtml = `
+            <button class="link-btn accent" data-plan="${r.id}">Move to This Week →</button>
+            <button class="link-btn" data-pick="${r.id}">${pickedByMe ? "Remove my vote" : "Add my vote"}</button>
+          `;
+        } else {
+          actionsHtml = `
+            <button class="link-btn accent" data-made="${r.id}">Made today</button>
+            <button class="link-btn" data-unplan="${r.id}">← Back to Queue</button>
+          `;
+        }
+
+        return `
+          <article class="card">
+            <div class="card-media">
+              ${media}
+              ${topRightBadge}
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>${r.source}</span>
+                <span>${r.category}${r.prep_time ? ` · ${r.prep_time}` : ""}</span>
+              </div>
+              <a class="card-title" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.title}</a>
+              <div class="card-stats">Made ${r.times_made}× · ${formatLastMade(r.last_made)}</div>
+              ${statusLine ? `<div class="picked-by-row">${statusLine}</div>` : ""}
+              <div class="card-actions">${actionsHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      recipeGridEl.querySelectorAll("[data-pick]").forEach(btn => {
+        btn.addEventListener("click", () => togglePick(Number(btn.dataset.pick)));
+      });
+      recipeGridEl.querySelectorAll("[data-plan]").forEach(btn => {
+        btn.addEventListener("click", () => moveToWeek(Number(btn.dataset.plan)));
+      });
+      recipeGridEl.querySelectorAll("[data-unplan]").forEach(btn => {
+        btn.addEventListener("click", () => moveBackToQueue(Number(btn.dataset.unplan)));
+      });
+      recipeGridEl.querySelectorAll("[data-made]").forEach(btn => {
+        btn.addEventListener("click", () => markMade(Number(btn.dataset.made)));
+      });
+      recipeGridEl.querySelectorAll("[data-delete]").forEach(btn => {
+        btn.addEventListener("click", () => deleteRecipe(Number(btn.dataset.delete), btn.dataset.title));
+      });
+    }
+
+    function render() {
+      renderMembers();
+      renderTabs();
+      renderFilters();
+      renderGrid();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeView = btn.dataset.view;
+        render();
+      });
+    });
+
+    clearWeekBtn.addEventListener("click", clearThisWeek);
+
+    sortSelectEl.addEventListener("change", () => {
+      activeSort = sortSelectEl.value;
+      renderGrid();
+    });
+
+    openModalBtn.addEventListener("click", () => {
+      scrapeStatusEl.textContent = "";
+      modalBackdrop.classList.add("open");
+      document.getElementById("recipeUrl").focus();
+    });
+    cancelModalBtn.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    autoFillBtn.addEventListener("click", async () => {
+      const url = document.getElementById("recipeUrl").value.trim();
+      if (!url) {
+        scrapeStatusEl.textContent = "Paste a recipe URL first.";
+        return;
+      }
+      autoFillBtn.disabled = true;
+      scrapeStatusEl.textContent = "Looking up recipe details...";
+      try {
+        const res = await fetch("/api/scrape-recipe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url })
+        });
+        if (!res.ok) throw new Error("Lookup failed");
+        const meta = await res.json();
+        if (meta.title) document.getElementById("recipeTitle").value = meta.title;
+        if (meta.source) document.getElementById("recipeSource").value = meta.source;
+        if (meta.prep_time) document.getElementById("recipePrep").value = meta.prep_time;
+        if (meta.image_url) document.getElementById("recipeImage").value = meta.image_url;
+        scrapeStatusEl.textContent = meta.image_url
+          ? "Details and photo filled in — review and save."
+          : "Title filled in — paste a photo URL if you'd like one.";
+      } catch {
+        scrapeStatusEl.textContent = "Couldn't auto-fill that link. Enter the title manually.";
+      } finally {
+        autoFillBtn.disabled = false;
+      }
+    });
+
+    addRecipeForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const payload = {
+        url: document.getElementById("recipeUrl").value.trim(),
+        title: document.getElementById("recipeTitle").value.trim(),
+        source: document.getElementById("recipeSource").value.trim() || "Online Recipe",
+        category: document.getElementById("recipeCategory").value,
+        prep_time: document.getElementById("recipePrep").value.trim(),
+        image_url: document.getElementById("recipeImage").value.trim()
+      };
+      await fetch("/api/recipes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      addRecipeForm.reset();
+      modalBackdrop.classList.remove("open");
+      await loadRecipes();
+    });
+
+    // Pre-fill modal when opened from the Chrome bookmarklet
+    (function checkBookmarkletParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("add") !== "1") return;
+
+      document.getElementById("recipeUrl").value = params.get("url") || "";
+      document.getElementById("recipeTitle").value = params.get("title") || "";
+      document.getElementById("recipeSource").value = params.get("source") || "";
+      document.getElementById("recipeImage").value = params.get("image") || "";
+
+      scrapeStatusEl.textContent = params.get("image")
+        ? "Imported title and photo from browser."
+        : "Imported title — paste a photo URL if you'd like one.";
+
+      modalBackdrop.classList.add("open");
+      window.history.replaceState({}, document.title, window.location.pathname);
+    })();
+
+    loadRecipes();
+  </script>
+</body>
+</html>
